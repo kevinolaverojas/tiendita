@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiendita Sinai</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: #f5f1eb;
+      color: #333;
+    }
+
+    h1, h2 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    header {
+      height: 90vh;
+      background: url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338') center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      background: rgba(0,0,0,0.4);
+      padding: 20px;
+      border-radius: 12px;
+    }
+
+    section {
+      padding: 40px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .carousel {
+      display: flex;
+      overflow-x: auto;
+      gap: 15px;
+    }
+
+    .card {
+      min-width: 200px;
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .card img {
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      background: #d6c5b4;
+      color: black;
+      border-radius: 25px;
+      text-decoration: none;
+      margin-top: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #e8dfd5;
+    }
+
+    /* CATALOGO */
+    .catalogo {
+      display: none;
+      padding: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .producto {
+      background: white;
+      border-radius: 15px;
+      padding: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+    }
+
+    .producto img {
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    .icons {
+      display: flex;
+      justify-content: space-between;
+      margin: 8px 0;
+      font-size: 18px;
+    }
+
+    .price {
+      background: #f0e6db;
+      padding: 6px 12px;
+      border-radius: 20px;
+      display: inline-block;
+      font-weight: bold;
+    }
+
+    @media(max-width:600px){
+      header h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Tiendita Sinai</h1>
+</header>
+
+<section>
+  <h2>Sobre Nosotros</h2>
+  <p>Tiendita Sinai es una marca dedicada a la joyería y accesorios con un estilo elegante, minimalista y cálido. Cada pieza está pensada para resaltar tu esencia.</p>
+</section>
+
+<section>
+  <h2>Destacados</h2>
+  <div class="carousel">
+    <div class="card"><img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908"></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba"></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3"></div>
+  </div>
+</section>
+
+<section>
+  <a href="#" class="btn" onclick="abrirCatalogo()">Ver Catálogo</a>
+</section>
+
+<section>
+  <h2>Contacto</h2>
+  <a class="btn" href="https://wa.me/56900000000">WhatsApp</a>
+</section>
+
+<footer>
+  <strong>TIENDITA SINAI</strong>
+</footer>
+
+<!-- CATALOGO -->
+<div class="catalogo" id="catalogo">
+  <h2>CATÁLOGO</h2>
+  <div class="grid">
+
+    <div class="producto">
+      <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad">
+      <div class="icons">❤ 💬 ✈ 🔖</div>
+      <div class="price">$4.500</div>
+    </div>
+
+    <div class="producto">
+      <img src="https://images.unsplash.com/photo-1600180758890-6c9d6d0c3c2f">
+      <div class="icons">❤ 💬 ✈ 🔖</div>
+      <div class="price">$5.990</div>
+    </div>
+
+    <div class="producto">
+      <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f">
+      <div class="icons">❤ 💬 ✈ 🔖</div>
+      <div class="price">$3.500</div>
+    </div>
+
+    <div class="producto">
+      <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990">
+      <div class="icons">❤ 💬 ✈ 🔖</div>
+      <div class="price">$6.200</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function abrirCatalogo(){
+  document.querySelector('header').style.display = 'none';
+  document.querySelectorAll('section').forEach(s => s.style.display='none');
+  document.getElementById('catalogo').style.display = 'block';
+}
+</script>
+
+</body>
+</html>
